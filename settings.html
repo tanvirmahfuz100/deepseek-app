@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>DeepSeek Popup Settings</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 24px;
+      margin: 0;
+      background: #1a1a2e;
+      color: #eee;
+    }
+    .container {
+      max-width: 450px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: #00a8ff;
+    }
+    .shortcut-row {
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #ccc;
+    }
+    .shortcut-input {
+      width: 100%;
+      padding: 10px;
+      background: #0f0f1a;
+      border: 1px solid #2a2a3c;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: monospace;
+      cursor: pointer;
+      text-align: center;
+    }
+    .shortcut-input:focus {
+      outline: none;
+      border-color: #00a8ff;
+      box-shadow: 0 0 0 2px rgba(0,168,255,0.2);
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 5px;
+    }
+    button {
+      background: #00a8ff;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #0088cc;
+    }
+    .status {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4caf50;
+    }
+    hr {
+      border-color: #2a2a3c;
+      margin: 20px 0;
+    }
+    .info {
+      font-size: 0.75rem;
+      color: #777;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🔧 Shortcut Settings</h1>
+  <div class="shortcut-row">
+    <label>🪟 Open / Show window</label>
+    <div class="shortcut-input" id="openInput" tabindex="0">Click to set</div>
+    <div class="hint">Press any key combination (e.g., Alt+Space)</div>
+  </div>
+  <div class="shortcut-row">
+    <label>📉 Minimize window</label>
+    <div class="shortcut-input" id="minimizeInput" tabindex="0">Click to set</div>
+    <div class="hint">Press any key combination</div>
+  </div>
+  <div class="shortcut-row">
+    <label>💬 New chat</label>
+    <div class="shortcut-input" id="newChatInput" tabindex="0">Click to set</div>
+    <div class="hint">Press any key combination</div>
+  </div>
+  <button id="saveBtn">Save & Apply</button>
+  <div id="status" class="status"></div>
+  <hr>
+  <div class="info">
+    💡 Tip: Shortcuts are global – they work even when the app is hidden.<br>
+    Restart the app if shortcuts don't work immediately after saving.
+  </div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

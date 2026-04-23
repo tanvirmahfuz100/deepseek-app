@@ -1,0 +1,54 @@
+{
+  "name": "deepseek-app-by-velcyne",
+  "version": "1.0.0",
+  "description": "DeepSeek App by Velcyne - AI Chat popup with global hotkeys",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:linux": "bash ./deepseek-velcyne.sh",
+    "start:windows": "deepseek-velcyne.cmd",
+    "build": "electron-builder",
+    "build:linux": "electron-builder --linux AppImage dir",
+    "build:win": "electron-builder --win dir"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0"
+  },
+  "build": {
+    "appId": "com.deepseek.popup",
+    "productName": "DeepSeek App by Velcyne",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!node_modules/**",
+      "!.github/**",
+      "!agent_lesson.md"
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "assets/deepseek-icon.png",
+      "forceCodeSigning": false
+    },
+    "mac": {
+      "icon": "assets/deepseek-icon.png",
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "icon": "assets/deepseek-icon.png",
+      "target": [
+        "AppImage",
+        "dir"
+      ],
+      "category": "Network"
+    }
+  }
+}
